@@ -125,15 +125,15 @@ export default function Timeline(props: { data: TimeLineData, width: number }) {
             </div>
             <div class="timeline-era-container" style={{height : `calc(2em * (${props.data.era_lanes + props.data.event_lanes}))`}}>
                 {props.data.eras.map(
-                    (e, index) => <TimelineItem data={props.data} item={e} width={props.width} class={`tl-era-bg-${index % 3 + 1}`} offset={0} />
+                    (e, index) => <TimelineItem data={props.data} item={e} width={props.width} class='timeline-era-color-border' offset={0} />
                 )}
                 {props.data.events.map(
-                    (e, index) => <TimelineItem data={props.data} item={e} width={props.width} class='tl-event-bg' offset={props.data.era_lanes} />
+                    (e, index) => <TimelineItem data={props.data} item={e} width={props.width} class='timeline-event-color-border' offset={props.data.era_lanes} />
                 )}
             </div>
             <div class="timeline-composer-container">
                 {props.data.composers.map(
-                    (e, index) => <TimelineItem data={props.data} item={e} width={props.width} offset={0} />
+                    (e, index) => <TimelineItem data={props.data} item={e} width={props.width} class='timeline-composer-color-border' offset={0} />
                 )}
             </div>
         </div>
