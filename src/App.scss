@@ -109,6 +109,7 @@ button.dialog-close {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    height: 100%;
 }
 
 .timeline-ruler {
@@ -233,7 +234,7 @@ button.dialog-close {
     flex-grow: 1;
 }
 
-.timeline-composer-color-border {
+.timeline-composer-item {
     border : 1px solid black;
     border-radius : 5px;
 }

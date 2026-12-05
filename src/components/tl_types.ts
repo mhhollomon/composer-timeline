@@ -107,17 +107,19 @@ export class TimeLineData {
     composers : Composer[];
     era_lanes : number = 0;
     event_lanes : number = 0;
+    composer_lanes : number = 0;
     min_date : Date;
     max_date : Date;
 
     constructor(eras : Era[], events: CEvent[], composers : Composer[], 
-            era_lanes : number, event_lanes : number,
+            era_lanes : number, event_lanes : number, composer_lanes : number,
             min_date: Date, max_date : Date) {
         this.eras = eras;
         this.events = events;
         this.composers = composers;
         this.era_lanes = era_lanes;
         this.event_lanes = event_lanes;
+        this.composer_lanes = composer_lanes;
         this.min_date = min_date;
         this.max_date = max_date;
     }
@@ -233,9 +235,11 @@ export function parse_data(data : Record<string, any>) : TimeLineData {
         return composer;
     });
 
+    const composer_lanes = lanes.length;
+
     console.log("After composers: min_date =", min_date, "max_date =", max_date);
 
-    return new TimeLineData(eras, events, composers, era_lanes, event_lanes, min_date, max_date);
+    return new TimeLineData(eras, events, composers, era_lanes, event_lanes, composer_lanes, min_date, max_date);
 
 }
 

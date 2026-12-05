@@ -1,13 +1,22 @@
+import { mergeProps } from "@solidjs/web";
 import * as _ from "radashi";
-import { CalculationInterpolation } from "sass";
 import { createUniqueId } from "solid-js";
 import { TimeLineData, Item } from "~/components/tl_types";
 
 
+type LaneDirection = "asc" | "desc";
 
 
+function TimelineItem(passed_props: {
+        data: TimeLineData, // Used to get the positioning function. really need a proxy instead.
+        item: Item,    // The item (composer,era,event) we are positioning.
+        class? : string | string[] , // Any additional CSS classes.
+        width: number, // Total width of the container.
+        offset: number // lane count offset (added to the lane number to get the layout lane number).
+        dir? : LaneDirection,
+         }) {
 
-function TimelineItem(props: { data: TimeLineData, item: Item, class? : string | string[] , width: number, offset: number }) {
+    const props = mergeProps({dir : 'asc'}, passed_props);
 
     const popoverId = createUniqueId();
     let tooltip!: HTMLDivElement;
@@ -25,7 +34,8 @@ function TimelineItem(props: { data: TimeLineData, item: Item, class? : string |
     }
 
     function compute_top(e: Item): string {
-        return `calc(${e.lane + props.offset} * 2rem)`;
+        const lane_num = props.dir == 'asc' ? e.lane : props.data.composer_lanes - e.lane;
+        return `calc(${lane_num + props.offset} * 2rem)`;
     }
 
 
@@ -131,9 +141,11 @@ export default function Timeline(props: { data: TimeLineData, width: number }) {
                     (e, index) => <TimelineItem data={props.data} item={e} width={props.width} class='timeline-event-color-border' offset={props.data.era_lanes} />
                 )}
             </div>
-            <div class="timeline-composer-container">
+            <div class="timeline-composer-container"style={{height: `calc(2.1em * ${props.data.composer_lanes})`}}>
                 {props.data.composers.map(
-                    (e, index) => <TimelineItem data={props.data} item={e} width={props.width} class='timeline-composer-color-border' offset={0} />
+                    (e, index) => <TimelineItem data={props.data} item={e} 
+                                    width={props.width} class='timeline-composer-item' 
+                                    offset={0} dir="desc" />
                 )}
             </div>
         </div>

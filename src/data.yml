@@ -5,6 +5,12 @@ composers :
     died : 17-Sep-1179
     url  : https://en.wikipedia.org/wiki/Hildegard_of_Bingen
 
+  - name : Bernart de Ventadorn
+    short: Bernart
+    born : 1135
+    died : 1195
+    url  : https://en.wikipedia.org/wiki/Bernart_de_Ventadorn
+
   - name : Guillaume Du Fay
     short: Du Fay
     born : 5-Aug-1397
@@ -21,6 +27,11 @@ composers :
   - name : William Byrd
     born : 1540
     died : 4-Jul-1623
+
+  - name : Barbara Strozzi
+    born : 1619
+    died : 11-Nov-1677
+    url  : https://en.wikipedia.org/wiki/Barbara_Strozzi
   
   - name : Henry Purcell
     born : 10-Sep-1659
@@ -69,9 +80,19 @@ composers :
     born : 31-Jan-1797
     died : 19-Nov-1828
 
+  - name : Fanny Cäcilie Hensel
+    born : 14-Nov-1805
+    died : 14-May-1847
+    url  : https://en.wikipedia.org/wiki/Fanny_Hensel
+
   - name : Felix Mendelssohn
     born : 3-Feb-1809
     died : 4-Nov-1847
+
+  - name : Clara Schumann
+    born : 13-Sep-1819
+    died : 20-May-1896
+    url  : https://en.wikipedia.org/wiki/Clara_Schumann
 
   - name : Anton Bruckner
     born : 4-Sep-1824
@@ -91,7 +112,7 @@ composers :
 
 eras :
   - name  : Medieval
-    start : 400
+    start : 800
     end   : 1400
     url   : https://en.wikipedia.org/wiki/Medieval_music
   - name  : Renaissance
