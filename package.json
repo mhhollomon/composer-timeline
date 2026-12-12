@@ -11,21 +11,21 @@
   },
   "license": "MIT",
   "dependencies": {
-    "@solidjs/web": "^2.0.3",
+    "@solidjs/web": "^2.0.5",
     "date-fns": "^4.4.0",
-    "js-yaml": "^5.5.0",
-    "radashi": "^13.1.1",
-    "solid-js": "^2.0.3"
+    "js-yaml": "^5.6.0",
+    "radashi": "^13.1.2",
+    "solid-js": "^2.0.5"
   },
   "devDependencies": {
     "@mgcrea/vite-plugin-build-info": "^0.5.0",
-    "@solidjs/diagnostics": "^2.0.3",
+    "@solidjs/diagnostics": "^2.0.5",
     "@solidjs/vite-plugin": "^3.0.1",
-    "@types/node": "^26.6.7",
+    "@types/node": "^26.6.12",
     "eslint-plugin-solid": "^0.20.1",
-    "oxlint": "~1.95.0",
-    "sass": "^1.108.2",
+    "oxlint": "^1.97.0",
+    "sass": "^1.109.0",
     "typescript": "^7.0.2",
-    "vite": "^8.3.8"
+    "vite": "^8.4.2"
   }
 }
